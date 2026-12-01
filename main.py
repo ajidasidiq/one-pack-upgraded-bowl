@@ -21,6 +21,12 @@ TEXT = (
 def main() -> None:
     if not TEXT.strip() or not 1 <= len(TEXT) <= 1000:
         raise SystemExit("entry.txt must be 1-1000 characters, not only whitespace")
+    # The brief needs every part present: broth boost, protein, veg, egg,
+    # toppings, timed steps, 2 variations and 3 tips — refuse a recipe
+    # that silently drops one of them.
+    for section in ("Broth boost:", "Protein:", "Veg:", "Egg:", "Toppings:", "Variations:", "Tips:"):
+        if section not in TEXT:
+            raise SystemExit(f"recipe is missing its {section} section")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
