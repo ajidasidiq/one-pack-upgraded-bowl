@@ -27,6 +27,10 @@ def main() -> None:
     for section in ("Broth boost:", "Protein:", "Veg:", "Egg:", "Toppings:", "Variations:", "Tips:"):
         if section not in TEXT:
             raise SystemExit(f"recipe is missing its {section} section")
+    # The broth's liquid base must be specified: without the 500 ml the
+    # timed steps have no water to cook in.
+    if "500ml water" not in TEXT:
+        raise SystemExit("recipe must state its water volume")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
